@@ -1,0 +1,341 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'weather_state.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// dart format off
+T _$identity<T>(T value) => value;
+/// @nodoc
+mixin _$WeatherState {
+
+/// Current loading/display status.
+ WeatherStatus get status;/// Currently active location.
+ CityLocation? get city;/// Latest loaded weather forecast.
+ WeatherForecast? get forecast;/// Whether [forecast] was served from offline cache after a network error.
+ bool get isFromCache;/// Typed failure for error views or snackbars.
+ AppFailure? get failure;
+/// Create a copy of WeatherState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$WeatherStateCopyWith<WeatherState> get copyWith => _$WeatherStateCopyWithImpl<WeatherState>(this as WeatherState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WeatherState&&(identical(other.status, status) || other.status == status)&&(identical(other.city, city) || other.city == city)&&(identical(other.forecast, forecast) || other.forecast == forecast)&&(identical(other.isFromCache, isFromCache) || other.isFromCache == isFromCache)&&(identical(other.failure, failure) || other.failure == failure));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,status,city,forecast,isFromCache,failure);
+
+@override
+String toString() {
+  return 'WeatherState(status: $status, city: $city, forecast: $forecast, isFromCache: $isFromCache, failure: $failure)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $WeatherStateCopyWith<$Res>  {
+  factory $WeatherStateCopyWith(WeatherState value, $Res Function(WeatherState) _then) = _$WeatherStateCopyWithImpl;
+@useResult
+$Res call({
+ WeatherStatus status, CityLocation? city, WeatherForecast? forecast, bool isFromCache, AppFailure? failure
+});
+
+
+$CityLocationCopyWith<$Res>? get city;$WeatherForecastCopyWith<$Res>? get forecast;
+
+}
+/// @nodoc
+class _$WeatherStateCopyWithImpl<$Res>
+    implements $WeatherStateCopyWith<$Res> {
+  _$WeatherStateCopyWithImpl(this._self, this._then);
+
+  final WeatherState _self;
+  final $Res Function(WeatherState) _then;
+
+/// Create a copy of WeatherState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? city = freezed,Object? forecast = freezed,Object? isFromCache = null,Object? failure = freezed,}) {
+  return _then(_self.copyWith(
+status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as WeatherStatus,city: freezed == city ? _self.city : city // ignore: cast_nullable_to_non_nullable
+as CityLocation?,forecast: freezed == forecast ? _self.forecast : forecast // ignore: cast_nullable_to_non_nullable
+as WeatherForecast?,isFromCache: null == isFromCache ? _self.isFromCache : isFromCache // ignore: cast_nullable_to_non_nullable
+as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as AppFailure?,
+  ));
+}
+/// Create a copy of WeatherState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CityLocationCopyWith<$Res>? get city {
+    if (_self.city == null) {
+    return null;
+  }
+
+  return $CityLocationCopyWith<$Res>(_self.city!, (value) {
+    return _then(_self.copyWith(city: value));
+  });
+}/// Create a copy of WeatherState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$WeatherForecastCopyWith<$Res>? get forecast {
+    if (_self.forecast == null) {
+    return null;
+  }
+
+  return $WeatherForecastCopyWith<$Res>(_self.forecast!, (value) {
+    return _then(_self.copyWith(forecast: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [WeatherState].
+extension WeatherStatePatterns on WeatherState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _WeatherState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _WeatherState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _WeatherState value)  $default,){
+final _that = this;
+switch (_that) {
+case _WeatherState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _WeatherState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _WeatherState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( WeatherStatus status,  CityLocation? city,  WeatherForecast? forecast,  bool isFromCache,  AppFailure? failure)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _WeatherState() when $default != null:
+return $default(_that.status,_that.city,_that.forecast,_that.isFromCache,_that.failure);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( WeatherStatus status,  CityLocation? city,  WeatherForecast? forecast,  bool isFromCache,  AppFailure? failure)  $default,) {final _that = this;
+switch (_that) {
+case _WeatherState():
+return $default(_that.status,_that.city,_that.forecast,_that.isFromCache,_that.failure);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( WeatherStatus status,  CityLocation? city,  WeatherForecast? forecast,  bool isFromCache,  AppFailure? failure)?  $default,) {final _that = this;
+switch (_that) {
+case _WeatherState() when $default != null:
+return $default(_that.status,_that.city,_that.forecast,_that.isFromCache,_that.failure);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class _WeatherState implements WeatherState {
+  const _WeatherState({this.status = WeatherStatus.initial, this.city, this.forecast, this.isFromCache = false, this.failure});
+  
+
+/// Current loading/display status.
+@override@JsonKey() final  WeatherStatus status;
+/// Currently active location.
+@override final  CityLocation? city;
+/// Latest loaded weather forecast.
+@override final  WeatherForecast? forecast;
+/// Whether [forecast] was served from offline cache after a network error.
+@override@JsonKey() final  bool isFromCache;
+/// Typed failure for error views or snackbars.
+@override final  AppFailure? failure;
+
+/// Create a copy of WeatherState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$WeatherStateCopyWith<_WeatherState> get copyWith => __$WeatherStateCopyWithImpl<_WeatherState>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WeatherState&&(identical(other.status, status) || other.status == status)&&(identical(other.city, city) || other.city == city)&&(identical(other.forecast, forecast) || other.forecast == forecast)&&(identical(other.isFromCache, isFromCache) || other.isFromCache == isFromCache)&&(identical(other.failure, failure) || other.failure == failure));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,status,city,forecast,isFromCache,failure);
+
+@override
+String toString() {
+  return 'WeatherState(status: $status, city: $city, forecast: $forecast, isFromCache: $isFromCache, failure: $failure)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$WeatherStateCopyWith<$Res> implements $WeatherStateCopyWith<$Res> {
+  factory _$WeatherStateCopyWith(_WeatherState value, $Res Function(_WeatherState) _then) = __$WeatherStateCopyWithImpl;
+@override @useResult
+$Res call({
+ WeatherStatus status, CityLocation? city, WeatherForecast? forecast, bool isFromCache, AppFailure? failure
+});
+
+
+@override $CityLocationCopyWith<$Res>? get city;@override $WeatherForecastCopyWith<$Res>? get forecast;
+
+}
+/// @nodoc
+class __$WeatherStateCopyWithImpl<$Res>
+    implements _$WeatherStateCopyWith<$Res> {
+  __$WeatherStateCopyWithImpl(this._self, this._then);
+
+  final _WeatherState _self;
+  final $Res Function(_WeatherState) _then;
+
+/// Create a copy of WeatherState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? city = freezed,Object? forecast = freezed,Object? isFromCache = null,Object? failure = freezed,}) {
+  return _then(_WeatherState(
+status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as WeatherStatus,city: freezed == city ? _self.city : city // ignore: cast_nullable_to_non_nullable
+as CityLocation?,forecast: freezed == forecast ? _self.forecast : forecast // ignore: cast_nullable_to_non_nullable
+as WeatherForecast?,isFromCache: null == isFromCache ? _self.isFromCache : isFromCache // ignore: cast_nullable_to_non_nullable
+as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as AppFailure?,
+  ));
+}
+
+/// Create a copy of WeatherState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CityLocationCopyWith<$Res>? get city {
+    if (_self.city == null) {
+    return null;
+  }
+
+  return $CityLocationCopyWith<$Res>(_self.city!, (value) {
+    return _then(_self.copyWith(city: value));
+  });
+}/// Create a copy of WeatherState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$WeatherForecastCopyWith<$Res>? get forecast {
+    if (_self.forecast == null) {
+    return null;
+  }
+
+  return $WeatherForecastCopyWith<$Res>(_self.forecast!, (value) {
+    return _then(_self.copyWith(forecast: value));
+  });
+}
+}
+
+// dart format on

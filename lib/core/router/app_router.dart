@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:viom/core/router/route_names.dart';
+import 'package:viom/core/theme/app_typography.dart';
+import 'package:viom/features/location_search/view/location_search_page.dart';
+import 'package:viom/features/weather/view/weather_dashboard_page.dart';
 
 /// Application router configuration using [GoRouter].
-///
-/// Phase 2 registers the full route skeleton aligned with the Viom Stitch
-/// navigation architecture (5 primary shell destinations + search/onboarding)
-/// with placeholder screens to be replaced during Phase 5.
 abstract final class AppRouter {
   static final GlobalKey<NavigatorState> _rootNavigatorKey =
       GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -21,17 +20,14 @@ abstract final class AppRouter {
       routes: <RouteBase>[
         StatefulShellRoute.indexedStack(
           builder: (context, state, navigationShell) {
-            return _ScaffoldShellPlaceholder(navigationShell: navigationShell);
+            return _VyomNavigationShell(navigationShell: navigationShell);
           },
           branches: <StatefulShellBranch>[
             StatefulShellBranch(
               routes: <RouteBase>[
                 GoRoute(
                   path: RouteNames.homePath,
-                  builder: (context, state) => const _PhasePlaceholderPage(
-                    title: 'Viom — Home',
-                    subtitle: 'Current Weather Dashboard (Phase 5 UI)',
-                  ),
+                  builder: (context, state) => const WeatherDashboardPage(),
                 ),
               ],
             ),
@@ -41,7 +37,7 @@ abstract final class AppRouter {
                   path: RouteNames.forecastPath,
                   builder: (context, state) => const _PhasePlaceholderPage(
                     title: 'Viom — Forecast',
-                    subtitle: 'Hourly & 7-Day Forecast (Phase 5 UI)',
+                    subtitle: 'Hourly & 7-Day Forecast',
                   ),
                 ),
               ],
@@ -52,7 +48,7 @@ abstract final class AppRouter {
                   path: RouteNames.mapPath,
                   builder: (context, state) => const _PhasePlaceholderPage(
                     title: 'Viom — Weather Map',
-                    subtitle: 'Temperature, Rain & Wind Layers (Phase 5 UI)',
+                    subtitle: 'Temperature, Rain & Wind Layers',
                   ),
                 ),
               ],
@@ -63,7 +59,7 @@ abstract final class AppRouter {
                   path: RouteNames.locationsPath,
                   builder: (context, state) => const _PhasePlaceholderPage(
                     title: 'Viom — Locations',
-                    subtitle: 'Saved & Pinned Cities (Phase 5 UI)',
+                    subtitle: 'Saved & Pinned Cities',
                   ),
                 ),
               ],
@@ -74,7 +70,7 @@ abstract final class AppRouter {
                   path: RouteNames.settingsPath,
                   builder: (context, state) => const _PhasePlaceholderPage(
                     title: 'Viom — Settings',
-                    subtitle: 'Units & Preferences (Phase 5 UI)',
+                    subtitle: 'Units & Preferences',
                   ),
                 ),
               ],
@@ -84,17 +80,14 @@ abstract final class AppRouter {
         GoRoute(
           parentNavigatorKey: _rootNavigatorKey,
           path: RouteNames.searchPath,
-          builder: (context, state) => const _PhasePlaceholderPage(
-            title: 'City Search',
-            subtitle: 'Debounced Location Search (Phase 5 UI)',
-          ),
+          builder: (context, state) => const LocationSearchPage(),
         ),
         GoRoute(
           parentNavigatorKey: _rootNavigatorKey,
           path: RouteNames.onboardingPath,
           builder: (context, state) => const _PhasePlaceholderPage(
             title: 'Location Onboarding',
-            subtitle: 'Location Permission Primer (Phase 5 UI)',
+            subtitle: 'Location Permission Primer',
           ),
         ),
       ],
@@ -102,50 +95,87 @@ abstract final class AppRouter {
   }
 }
 
-class _ScaffoldShellPlaceholder extends StatelessWidget {
-  const _ScaffoldShellPlaceholder({required this.navigationShell});
+class _VyomNavigationShell extends StatelessWidget {
+  const _VyomNavigationShell({required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final navBg =
+        isDark ? scheme.surfaceContainerLow : scheme.surfaceContainerLowest;
+
     return Scaffold(
       body: navigationShell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: (index) {
-          navigationShell.goBranch(
-            index,
-            initialLocation: index == navigationShell.currentIndex,
-          );
-        },
-        destinations: const <NavigationDestination>[
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Home',
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+          color: navBg,
+          border: Border(
+            top: BorderSide(color: scheme.outlineVariant),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.schedule_outlined),
-            selectedIcon: Icon(Icons.schedule),
-            label: 'Forecast',
+        ),
+        child: SafeArea(
+          top: false,
+          child: NavigationBarTheme(
+            data: NavigationBarThemeData(
+              backgroundColor: Colors.transparent,
+              elevation: 0,
+              indicatorColor: Colors.transparent,
+              height: 64,
+              iconTheme: WidgetStateProperty.resolveWith((states) {
+                final selected = states.contains(WidgetState.selected);
+                return IconThemeData(
+                  size: 22,
+                  color: selected ? scheme.primary : scheme.onSurfaceVariant,
+                );
+              }),
+              labelTextStyle: WidgetStateProperty.resolveWith((states) {
+                final selected = states.contains(WidgetState.selected);
+                return AppTypography.labelSm(
+                  selected ? scheme.primary : scheme.onSurfaceVariant,
+                );
+              }),
+            ),
+            child: NavigationBar(
+              selectedIndex: navigationShell.currentIndex,
+              onDestinationSelected: (index) {
+                navigationShell.goBranch(
+                  index,
+                  initialLocation: index == navigationShell.currentIndex,
+                );
+              },
+              destinations: const <NavigationDestination>[
+                NavigationDestination(
+                  icon: Icon(Icons.home_outlined),
+                  selectedIcon: Icon(Icons.home),
+                  label: 'Home',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.schedule_outlined),
+                  selectedIcon: Icon(Icons.schedule),
+                  label: 'Forecast',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.map_outlined),
+                  selectedIcon: Icon(Icons.map),
+                  label: 'Map',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.location_on_outlined),
+                  selectedIcon: Icon(Icons.location_on),
+                  label: 'Locations',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.settings_outlined),
+                  selectedIcon: Icon(Icons.settings),
+                  label: 'Settings',
+                ),
+              ],
+            ),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.map_outlined),
-            selectedIcon: Icon(Icons.map),
-            label: 'Map',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.location_on_outlined),
-            selectedIcon: Icon(Icons.location_on),
-            label: 'Locations',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings),
-            label: 'Settings',
-          ),
-        ],
+        ),
       ),
     );
   }
