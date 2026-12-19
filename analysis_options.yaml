@@ -1,0 +1,14 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+  errors:
+    invalid_annotation_target: ignore
+
+linter:
+  rules:
+    # Relax overly noisy formatting/doc rules where needed while keeping strict safety
+    lines_longer_than_80_chars: false
+    sort_pub_dependencies: false
